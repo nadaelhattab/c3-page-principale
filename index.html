@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C3 – na_elhattab | Travaux Pratiques HTML5 & CSS3</title>
+  <meta name="description" content="Travaux pratiques HTML5 et CSS3 – Module C3, na_elhattab, ENSET.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0b0c10;
+      --surface: #13151c;
+      --border: #1e2130;
+      --accent: #5b6af0;
+      --accent2: #e05c8a;
+      --accent3: #38d9a9;
+      --text: #e8eaf0;
+      --muted: #6b7280;
+      --radius: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: relative; z-index: 1;
+      padding: 2.5rem 2rem 0;
+      display: flex; align-items: center; justify-content: space-between;
+      max-width: 1100px; margin: 0 auto;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.1rem;
+      letter-spacing: 0.04em; color: var(--text);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+
+    .badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 100px; padding: 0.35rem 1rem;
+      font-size: 0.78rem; color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; z-index: 1;
+      max-width: 1100px; margin: 0 auto;
+      padding: 7rem 2rem 4rem;
+      text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.5rem;
+      border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+      padding: 0.3rem 0.9rem; border-radius: 100px;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: clamp(2.4rem, 6vw, 4.2rem);
+      line-height: 1.05; letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+    h1 .line2 {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      max-width: 540px; margin: 0 auto 3rem;
+      color: var(--muted); font-size: 1.05rem;
+    }
+
+    /* ── GLOW BLOBS ── */
+    .blob {
+      position: absolute; border-radius: 50%; filter: blur(100px);
+      pointer-events: none; z-index: 0;
+    }
+    .blob-1 { width: 500px; height: 400px; top: -50px; left: -100px;
+      background: color-mix(in srgb, var(--accent) 18%, transparent); }
+    .blob-2 { width: 400px; height: 350px; top: 100px; right: -80px;
+      background: color-mix(in srgb, var(--accent2) 14%, transparent); }
+
+    /* ── TP CARDS ── */
+    .cards {
+      position: relative; z-index: 1;
+      max-width: 1100px; margin: 0 auto;
+      padding: 0 2rem 6rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; gap: 1rem;
+      transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute; inset: 0;
+      opacity: 0; transition: opacity 0.3s;
+      border-radius: inherit;
+    }
+    .card:nth-child(1)::before { background: radial-gradient(circle at top left, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%); }
+    .card:nth-child(2)::before { background: radial-gradient(circle at top left, color-mix(in srgb, var(--accent2) 12%, transparent), transparent 70%); }
+    .card:nth-child(3)::before { background: radial-gradient(circle at top left, color-mix(in srgb, var(--accent3) 12%, transparent), transparent 70%); }
+
+    .card:hover { transform: translateY(-4px); border-color: #2d3150; box-shadow: 0 20px 50px rgba(0,0,0,0.4); }
+    .card:hover::before { opacity: 1; }
+    .card:nth-child(1):hover { border-color: color-mix(in srgb, var(--accent) 50%, transparent); }
+    .card:nth-child(2):hover { border-color: color-mix(in srgb, var(--accent2) 50%, transparent); }
+    .card:nth-child(3):hover { border-color: color-mix(in srgb, var(--accent3) 50%, transparent); }
+
+    .card-tag {
+      font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.25rem 0.7rem; border-radius: 100px;
+      display: inline-block; width: fit-content;
+      font-weight: 600;
+    }
+    .card:nth-child(1) .card-tag { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
+    .card:nth-child(2) .card-tag { background: color-mix(in srgb, var(--accent2) 15%, transparent); color: var(--accent2); }
+    .card:nth-child(3) .card-tag { background: color-mix(in srgb, var(--accent3) 15%, transparent); color: var(--accent3); }
+
+    .card-number {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 3rem;
+      line-height: 1; color: var(--border);
+      position: absolute; top: 1.5rem; right: 1.75rem;
+    }
+
+    .card h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.25rem; font-weight: 700;
+      line-height: 1.2; position: relative; z-index: 1;
+    }
+
+    .card p {
+      font-size: 0.9rem; color: var(--muted);
+      position: relative; z-index: 1; flex: 1;
+    }
+
+    .card-arrow {
+      display: flex; align-items: center; gap: 0.4rem;
+      font-size: 0.85rem; font-weight: 500;
+      position: relative; z-index: 1;
+      transition: gap 0.2s;
+    }
+    .card:nth-child(1) .card-arrow { color: var(--accent); }
+    .card:nth-child(2) .card-arrow { color: var(--accent2); }
+    .card:nth-child(3) .card-arrow { color: var(--accent3); }
+    .card:hover .card-arrow { gap: 0.7rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      position: relative; z-index: 1;
+      border-top: 1px solid var(--border);
+      text-align: center; padding: 2rem;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+    h1            { animation: fadeUp 0.6s 0.1s ease both; }
+    .hero-sub     { animation: fadeUp 0.6s 0.2s ease both; }
+    .card:nth-child(1) { animation: fadeUp 0.6s 0.3s ease both; }
+    .card:nth-child(2) { animation: fadeUp 0.6s 0.4s ease both; }
+    .card:nth-child(3) { animation: fadeUp 0.6s 0.5s ease both; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">C3<span>.</span>na_elhattab</a>
+    <span class="badge">ENSET · HTML5 &amp; CSS3</span>
+  </header>
+
+  <section class="hero">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <span class="hero-eyebrow">Module C3 — Travaux Pratiques</span>
+    <h1>HTML5 &amp; CSS3<br><span class="line2">en pratique</span></h1>
+    <p class="hero-sub">Trois projets pratiques pour maîtriser la structure sémantique, les formulaires et la création de sites web complets.</p>
+  </section>
+
+  <main>
+    <div class="cards">
+
+      <a href="tp1/index.html" class="card">
+        <span class="card-number">01</span>
+        <span class="card-tag">Débutant</span>
+        <h2>Page de présentation personnelle</h2>
+        <p>CV / Portfolio personnel avec structure sémantique, navigation par ancres, tableau de formations et liens réseaux sociaux.</p>
+        <span class="card-arrow">Voir le TP <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+
+      <a href="tp2/index.html" class="card">
+        <span class="card-number">02</span>
+        <span class="card-tag">Intermédiaire</span>
+        <h2>Formulaire d'inscription complet</h2>
+        <p>Formulaire avec validation HTML5 native, fieldsets, patterns, types de champs avancés et messages d'erreur personnalisés.</p>
+        <span class="card-arrow">Voir le TP <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+
+      <a href="tp3/index.html" class="card">
+        <span class="card-number">03</span>
+        <span class="card-tag">Avancé</span>
+        <h2>Site vitrine multi-pages</h2>
+        <p>Site complet pour une entreprise fictive : accueil, à propos, services, galerie et contact avec images responsives et SEO.</p>
+        <span class="card-arrow">Voir le TP <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+      </a>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>Réalisé par <strong>na_elhattab</strong> · Module C3 · <a href="https://enset.ma" target="_blank" rel="noopener">ENSET</a></p>
+  </footer>
+
+</body>
+</html>
